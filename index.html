@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Página de Mica 🎂</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 4rem;
+            color: white;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #e0e7ff;
+            margin-bottom: 3rem;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeInUp 2s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: white;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 4rem 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #recuerdos {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+
+        #cosas-favoritas {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        }
+
+        #carta {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+        }
+
+        #galeria {
+            background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%);
+        }
+
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            color: #4a5568;
+            text-align: center;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .content-box {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            max-width: 800px;
+            width: 100%;
+            animation: fadeInScale 0.8s ease-out;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .memory-card, .favorite-item {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 15px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .memory-card:hover, .favorite-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .memory-title, .favorite-title {
+            font-size: 1.3rem;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .memory-text, .favorite-text {
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        .carta-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #4a5568;
+            text-align: center;
+            font-style: italic;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+        }
+
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 2rem;
+            animation: rise 4s ease-in infinite;
+            opacity: 0;
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 900px;
+            margin-top: 2rem;
+        }
+
+        .photo-placeholder {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #667eea30 0%, #764ba230 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .photo-placeholder:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .subtitle { font-size: 1.2rem; }
+            .section-title { font-size: 2rem; }
+            .nav-buttons { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="hearts"></div>
+
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Club de fans de Micaeda</h1>
+            <p class="subtitle">Mi regalo no tan especial para una persona muy especial.</p>
+            <div class="nav-buttons">
+                <button class="btn" onclick="scrollToSection('recuerdos')">
+                    <span>📸 Mis recuerdos favoritos con mica</span>
+                </button>
+                <button class="btn" onclick="scrollToSection('cosas-favoritas')">
+                    <span>💖 Mis Cosas Favoritas de mica</span>
+                </button>
+                <button class="btn" onclick="scrollToSection('carta')">
+                    <span>💌 Una cartita para mica</span>
+                </button>
+                <button class="btn" onclick="scrollToSection('galeria')">
+                    <span>🎨 Galería de Momentos</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <section id="recuerdos">
+        <h2 class="section-title">📸 Recuerdos Favoritos</h2>
+        <div class="content-box">
+            <div class="memory-card">
+                <div class="memory-title"> Casa de la tía</div>
+                <div class="memory-text">
+                    En general suelen pasar muchas cosas en lo de la tía, por eso lo pongo como algo general. Cómo el día en el que quebré y rompi la cortina, o el dia que me dejaste UNA HORA Sola con tu tía y me conto tu lore familiar...
+                </div>
+            </div>
+            
+            <div class="memory-card">
+                <div class="memory-title"> Escaparnos</div>
+                <div class="memory-text">
+                    Cuando nos escapamos a la madrugada de lo de Isaac (lastima que haya ido benicio...) O como cuado nos escapabamos de lo de la tía y luciano decía que nos iban a robar (?)
+                </div>
+            </div>
+            
+            <div class="memory-card">
+                <div class="memory-title">motolocurasion</div>
+                <div class="memory-text">
+                    El día que nos fuimos con Bruno y Jesús estaba tan en pedo que no me acuerdo casi nada, pero nunca me voy a olvidar de cuando nos quedamos en el ferro en plan ooo somos unas locas o de cuando quedamos tiradas porque al rasta y papita se le pincho la moto
+                </div>
+            </div>
+            
+            <div class="memory-card">
+                <div class="memory-title">💫 Ratearnos en la hora de matemática</div>
+                <div class="memory-text">
+                    Ese día me senti muy mal porque te tenía a vos como una chica muy perfecta y sentía que te estaba arrastrando a mi mediocridad. Me alegra haberte arrastrado conmigo, no se que haría sin vos
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cosas-favoritas">
+        <h2 class="section-title">💖 Mis Cosas Favoritas Sobre Mica</h2>
+        <div class="content-box">
+            <div class="favorite-item">
+                <div class="favorite-title">Tu risa</div>
+                <div class="favorite-text">
+                    Se que muchas veces me cago de risa de tu risa pero no es que me ria de tu risa sino q tu risa es contagiosa y la amo hasta el cielo
+                </div>
+            </div>
+            
+            <div class="favorite-item">
+                <div class="favorite-title">Tú pelo</div>
+                <div class="favorite-text">
+                    Esto no requiere explicacion y yo se que vos tambien amas tu pelo pero es muy bonito y siempre huele rico.
+                </div>
+            </div>
+            
+            <div class="favorite-item">
+                <div class="favorite-title">💝 Tu forma de ser</div>
+                <div class="favorite-text">
+                    Muy basico capaz pero siento que somos tan distintas pero similares que nos balanceamos entre nosotras, somos el yinyan y por eso sos mi mejor amiga
+                </div>
+            </div>
+            
+            <div class="favorite-item">
+                <div class="favorite-title">Tu paciencia</div>
+                <div class="favorite-text">
+                    Le tenes paciencia a muchas personas pero mas que nada a mi, despues de todo todavía me aguantas y me queres y por eso te amo mucho
+                </div>
+            </div>
+            
+            <div class="favorite-item">
+                <div class="favorite-title">Tu inteligencia</div>
+                <div class="favorite-text">
+                    A veces noto que de forma muy sutil te rebajas o comparas tu inteligencia pero siento que vos sos mucho mas lúcida y te avivas con un montón de cosas que casi nadie las nota. Siempre sos la primera en notar cuando a alguien le pasa algo, y lees muy bien a las personas. Eso es muy valioso, más útil que cualquier booksmarteada, y tambíen es una de las cualidades que te hace buena, porque la usas para ayudar a los demas, siempre.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="carta">
+        <h2 class="section-title">Cartita</h2>
+        <div class="content-box">
+            <p class="carta-text">
+                "Puta tonta,<br><br>
+                
+                Siempre vas a ser mi mejor amiga, sin importar que se nos interponga.<br><br>
+                
+                Espero que estes consciente de que estas obligada a ser mi amiga para toda la vida, no te dejo tener otras mejores amigas sabes.<br><br>
+                
+                Te amo muchísimo mica, gracias por tanto y perdón por tan poco. Sos la casualidad mas linda que me pudo haber pasado.<br><br>
+                
+                Con todo mi cariño,<br>
+                Agus 💙"
+            </p>
+        </div>
+   <section id="galeria">
+        <h2 class="section-title">🎨 Galería de Momentos</h2>
+        <div class="photo-grid">
+            <img src="images/genaro.jpeg" alt="Recuerdo 1" class="photo-placeholder">
+            <img src="images/micaagus.jpeg" alt="Recuerdo 2" class="photo-placeholder">
+            <img src="URL_DE_TU_IMAGEN_3" alt="Recuerdo 3" class="photo-placeholder">
+            <img src="URL_DE_TU_IMAGEN_4" alt="Recuerdo 4" class="photo-placeholder">
+            <img src="URL_DE_TU_IMAGEN_5" alt="Recuerdo 5" class="photo-placeholder">
+            <img src="URL_DE_TU_IMAGEN_6" alt="Recuerdo 6" class="photo-placeholder">
+        </div>
+    </section>
+
+
+    <button class="back-to-top" onclick="scrollToTop()">↑</button>
+
+    <script>
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ 
+                top: 0, 
+                behavior: 'smooth' 
+            });
+        }
+
+        // Crear corazones flotantes
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '💙';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            document.getElementById('hearts').appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        // Crear corazones cada cierto tiempo
+        setInterval(createHeart, 800);
+
+        // Animación inicial
+        window.addEventListener('load', () => {
+            for(let i = 0; i < 5; i++) {
+                setTimeout(createHeart, i * 200);
+            }
+        });
+    </script>
+</body>
+</html>
